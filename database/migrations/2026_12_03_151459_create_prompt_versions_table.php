@@ -13,7 +13,19 @@ return new class extends Migration
     {
         Schema::create('prompt_versions', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('prompt_template_id')
+                ->constrained()
+                ->cascadeOnDelete();
+            $table->unsignedInteger('version_number');
+            $table->longText('system_prompt')->nullable();
+            $table->longText('user_prompt');
+            $table->json('variables')->nullable();
+            $table->boolean('is_active')->default(false);
             $table->timestamps();
+            $table->unique([
+                'prompt_template_id',
+                'version_number'
+            ]);
         });
     }
 
