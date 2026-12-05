@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable([
         'prompt_template_id',
@@ -21,5 +22,15 @@ class PromptVersion extends Model
             'is_active' => 'boolean',
             'variables' => 'array',
         ];
+    }
+
+    public function promptTemplate(): BelongsTo
+    {
+        return $this->belongsTo(PromptTemplate::class, 'prompt_template_id', 'id');
+    }
+
+    public function activePromptTemplate(): ?PromptTemplate
+    {
+        return $this->promptTemplate()->where('is_active', true)->first();
     }
 }
