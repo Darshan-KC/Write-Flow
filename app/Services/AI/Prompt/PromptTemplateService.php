@@ -19,6 +19,25 @@ class PromptTemplateService
     public function create(array $data): PromptTemplate
     {
         // Logic will return letter;
-        return new PromptTemplate($data);
+        // return new PromptTemplate($data);
+        return DB::transaction(function () use ($data){
+            $template = PromptTemplate::create([
+                'name' => $data['name'],
+                'slug' => Str::slug($data['name']),
+                'description' => $data['description'] ?? null,
+                'category' => $data['category'] ?? 'General',
+                'is_active' => true
+            ]);
+
+            $template->versions()->create([
+                'version_number' => 1,
+                'system_prompt' => $data['system_prompt'] ?? null,
+                'user_prompt' => $data['user_prompt'] ?? null,
+                'variables' => $data['variables'] ?? [],
+                'is_active' => true
+            ]);
+
+            return $template;
+        });
     }
 }
