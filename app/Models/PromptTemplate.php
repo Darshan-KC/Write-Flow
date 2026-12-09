@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Laravel\Prompts\Prompt;
 
 #[Fillable(['name', 'slug', 'description', 'category', 'is_active'])]
@@ -22,8 +23,13 @@ class PromptTemplate extends Model
         return $this->hasMany(PromptVersion::class, 'prompt_template_id', 'id');
     }
 
-    public function activeVersion(): ?PromptVersion
+    // public function activeVersion(): ?PromptVersion
+    // {
+    //     return $this->versions()->where('is_active', 1)->first();
+    // }
+
+    public function activeVersion(): HasOne
     {
-        return $this->versions()->where('is_active', true)->first();
+        return $this->hasOne(PromptVersion::class, 'prompt_template_id', 'id')->where('is_active', true);
     }
 }

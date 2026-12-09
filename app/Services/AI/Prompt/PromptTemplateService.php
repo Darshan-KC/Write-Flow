@@ -40,4 +40,23 @@ class PromptTemplateService
             return $template;
         });
     }
+
+    public function update(PromptTemplate $template, array $data): PromptTemplate
+    {
+        $template->update([
+            'name' => $data['name'] ?? $template->name,
+            'slug' => Str::slug($data['name'] ?? $template->name),
+            'description' => $data['description'] ?? $template->description,
+            'category' => $data['category'] ?? $template->category,
+        ]);
+        return $template->refresh();
+    }
+
+    public function delete(PromptTemplate $template): bool
+    {
+        return DB::transaction(function () use ($template) {
+            $template->versions()->delete();
+            return $template->delete();
+        });
+    }
 }
