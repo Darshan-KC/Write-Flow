@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Prompts;
 
+use App\Models\PromptTemplate;
 use Livewire\Component;
 
 class Form extends Component
@@ -22,6 +23,12 @@ class Form extends Component
 
     public array $variables = [];
     
+    public function mount(?PromptTemplate $template = null): void
+    {
+        if (!$template?->exists){
+            return;
+        }
+    }
     public function render()
     {
         return view('livewire.prompts.form');
