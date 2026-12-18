@@ -29,6 +29,10 @@ class Form extends Component
             return;
         }
     }
+
+    public function rules(){
+        return;
+    }
     public function render()
     {
         return view('livewire.prompts.form');
