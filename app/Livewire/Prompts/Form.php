@@ -28,6 +28,20 @@ class Form extends Component
         if (!$template?->exists){
             return;
         }
+
+        $this->templateId = $template->id;
+        $this->name = $template->name;
+        $this->description = $template->description ?? '';
+        $this->category = $template->category;
+        $this->isActive = $template->is_active;
+
+        $version = $template->activeVersion;
+
+        if ($version) {
+            $this->systemPrompt = $version->system_prompt ?? '';
+            $this->userPrompt = $version->user_prompt;
+            $this->variables = $version->variables ?? [];
+        }
     }
 
     public function rules(){
