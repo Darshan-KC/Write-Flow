@@ -44,6 +44,27 @@ class Form extends Component
         }
     }
 
+    public function addVariable(): void
+    {
+        $this->variables[] = [
+            'name' => '',
+            'label' => '',
+            'type' => 'text',
+            'required' => true,
+            'default' => null,
+            'options' => [],
+        ];
+    }
+
+    public function removeVariable(int $index): void
+    {
+        if (isset($this->variables[$index])) {
+            unset($this->variables[$index]);
+
+            $this->variables = array_values($this->variables);
+        }
+    }
+
     public function rules(){
         return;
     }
