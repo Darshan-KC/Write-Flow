@@ -65,6 +65,27 @@ class Form extends Component
         }
     }
 
+    public function addOption(int $index): void
+    {
+        if (!isset($this->variables[$index])) {
+            return;
+        }
+
+        $this->variables[$index]['options'][] = '';
+    }
+
+    public function removeOption(int $index, int $optionIndex): void
+    {
+        if (!isset($this->variables[$index]['options'][$optionIndex])) {
+            return;
+        }
+
+        unset($this->variables[$index]['options'][$optionIndex]);
+
+        $this->variables[$index]['options'] =
+            array_values($this->variables[$index]['options']);
+    }
+
     public function rules(){
         return;
     }
