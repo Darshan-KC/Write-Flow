@@ -86,8 +86,34 @@ class Form extends Component
             array_values($this->variables[$index]['options']);
     }
 
-    public function rules(){
-        return;
+    protected function rules(): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:2000'],
+            'category' => ['required', 'string', 'max:100'],
+            'isActive' => ['boolean'],
+
+            'systemPrompt' => ['nullable', 'string'],
+            'userPrompt' => ['required', 'string'],
+
+            'variables' => ['array'],
+            'variables.*.name' => [
+                'required',
+                'string',
+                'regex:/^[a-zA-Z][a-zA-Z0-9_]*$/',
+                'distinct',
+            ],
+            'variables.*.label' => ['required', 'string', 'max:100'],
+            'variables.*.type' => [
+                'required',
+                Rule::in(['text', 'textarea', 'select']),
+            ],
+            'variables.*.required' => ['boolean'],
+            'variables.*.default' => ['nullable', 'string', 'max:2000'],
+            'variables.*.options' => ['array'],
+            'variables.*.options.*' => ['required', 'string', 'max:100'],
+        ];
     }
     public function render()
     {
