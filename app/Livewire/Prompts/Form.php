@@ -3,6 +3,9 @@
 namespace App\Livewire\Prompts;
 
 use App\Models\PromptTemplate;
+use App\Services\AI\Prompt\PromptTemplateService;
+use App\Services\AI\Prompt\PromptVersionManager;
+use Illuminate\Validation\Rule;
 use Livewire\Component;
 
 class Form extends Component
@@ -114,6 +117,23 @@ class Form extends Component
             'variables.*.options' => ['array'],
             'variables.*.options.*' => ['required', 'string', 'max:100'],
         ];
+    }
+
+    public function save(PromptTemplateService $promptTemplateService, PromptVersionManager $versionManager)
+    {
+        $validated = $this->validate();
+
+        foreach($validated['variables'] as $index => $variable ){
+            if($variable['type'] === 'select'){
+                $this->validate([
+                    "variables.$index.options" => [
+                        'required',
+                        'array',
+                        'min:1'
+                    ],
+                ]);
+            }
+        }
     }
     public function render()
     {
