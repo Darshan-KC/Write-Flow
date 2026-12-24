@@ -134,6 +134,20 @@ class Form extends Component
                 ]);
             }
         }
+
+        $data = [
+            'name' => $validated['name'],
+            'description' => $validated['description'],
+            'category' => $validated['category'],
+            'is_active' => $validated['isActive'],
+        ];
+
+        $promptData = [
+            'system_prompt' => $validated['systemPrompt'],
+            'user_prompt' => $validated['userPrompt'],
+            'variables' => $validated['variables'],
+        ];
+
     }
     public function render()
     {
