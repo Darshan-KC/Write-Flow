@@ -148,6 +148,35 @@ class Form extends Component
             'variables' => $validated['variables'],
         ];
 
+        if ($this->templateId) {
+            $template = PromptTemplate::findOrFail($this->templateId);
+
+            $templateService->update($template, $data);
+
+            $currentVersion = $template->activeVersion;
+
+            $hasPromptChanged = !$currentVersion
+                || $currentVersion->system_prompt !== $promptData['system_prompt']
+                || $currentVersion->user_prompt !== $promptData['user_prompt']
+                || $currentVersion->variables !== $promptData['variables'];
+
+            if ($hasPromptChanged) {
+                $newVersion = $versionManager->createVersion(
+                    $template,
+                    $promptData
+                );
+
+                $versionManager->activate($template, $newVersion);
+            }
+
+            session()->flash('success', 'Prompt template updated successfully.');
+        } else {
+            $template = $templateService->create($data, $promptData);
+
+            session()->flash('success', 'Prompt template created successfully.');
+        }
+
+        return $this->redirectRoute('prompts.index');
     }
     public function render()
     {
