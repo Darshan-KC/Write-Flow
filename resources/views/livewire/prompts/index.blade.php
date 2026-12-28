@@ -1,5 +1,5 @@
 {{-- <div> --}}
-    {{-- Simplicity is the essence of happiness. - Cedric Bledsoe --}}
+{{-- Simplicity is the essence of happiness. - Cedric Bledsoe --}}
 {{-- </div> --}}
 
 
@@ -18,20 +18,17 @@
                 </p>
             </div>
         </div>
+        <a href="{{ route('prompts.create') }}"
+            class="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700">
+            + Create Template
+        </a>
 
         {{-- Search and filters --}}
         <div class="mb-6 flex flex-col gap-3 sm:flex-row">
-            <input
-                type="text"
-                wire:model.live.debounce.300ms="search"
-                placeholder="Search prompt templates..."
-                class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
-            >
+            <input type="text" wire:model.live.debounce.300ms="search" placeholder="Search prompt templates..."
+                class="w-full rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
 
-            <select
-                wire:model.live="category"
-                class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm"
-            >
+            <select wire:model.live="category" class="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm">
                 <option value="">All categories</option>
 
                 @foreach ($categories as $item)
@@ -61,8 +58,7 @@
                     <tbody class="divide-y divide-gray-100">
 
                         @forelse ($templates as $template)
-                            <tr wire:key="template-{{ $template->id }}"
-                                class="hover:bg-gray-50">
+                            <tr wire:key="template-{{ $template->id }}" class="hover:bg-gray-50">
 
                                 <td class="px-6 py-4">
                                     <div class="font-medium text-gray-900">
@@ -86,11 +82,13 @@
 
                                 <td class="px-6 py-4">
                                     @if ($template->is_active)
-                                        <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-medium text-green-700">
+                                        <span
+                                            class="rounded-full bg-green-50 px-3 py-1 text-xs font-medium text-green-700">
                                             Active
                                         </span>
                                     @else
-                                        <span class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600">
+                                        <span
+                                            class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600">
                                             Inactive
                                         </span>
                                     @endif
@@ -127,4 +125,3 @@
         </div>
     </div>
 </div>
-
