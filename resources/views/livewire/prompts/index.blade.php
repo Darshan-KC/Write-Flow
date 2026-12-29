@@ -92,6 +92,10 @@
                                             Inactive
                                         </span>
                                     @endif
+                                    <a href="{{ route('prompts.edit', $template) }}"
+                                        class="text-sm font-medium text-blue-600 hover:underline">
+                                        Edit
+                                    </a>
                                 </td>
 
                                 <td class="px-6 py-4 text-gray-500">
